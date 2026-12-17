@@ -3,65 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PBL3 発表</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<title>災害時リンク集</title>
+<meta name="description" content="災害が起きたときに、避難所探し・危険情報・家族との連絡などに使えるサイトを目的別にまとめたリンク集です。">
+<meta name="theme-color" content="#d7261e">
+<!-- 見た目の設定。軽くするため、別ファイルにせずここにまとめています -->
+<style>
+:root{--bg:#fff;--ink:#15171c;--card:#f3f4f6;--line:#d9dce1;--red:#d7261e;--mute:#4b5260}
+@media(prefers-color-scheme:dark){:root{--bg:#121418;--ink:#f2f3f5;--card:#1f2329;--line:#333a44;--red:#ff5a4f;--mute:#aab1bd}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#d7261e;color:#fff;padding:36px 0 28px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.1;margin:0 0 10px}
+.sub{margin:0;font-size:17px;max-width:60ch}
+.sos{background:#15171c;color:#fff}
+.sos .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:12px}
+.sos a{text-decoration:none;display:grid;justify-items:center;text-align:center;font-size:13px;padding:8px 4px;border-radius:10px;background:#2a2d34;min-height:44px}
+.sos b{font-size:26px;line-height:1.1}
+nav{background:var(--bg);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:1}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-block:8px}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--card);min-height:44px;display:flex;align-items:center}
+section{padding:28px 0 8px}
+h2{font-size:clamp(22px,5vw,28px);line-height:1.25;margin:0 0 14px;padding-left:12px;border-left:6px solid var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 44px 16px 16px;position:relative;min-height:44px}
+.card:hover{border-color:var(--red)}
+.card::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:700;color:var(--red)}
+.card strong{display:block;font-size:17px;line-height:1.35;margin-bottom:4px}
+.card span{display:block;font-size:14px;color:var(--mute)}
+.howto{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0 0;font-size:15px}
+.howto p{margin:0 0 6px}
+.howto ol{margin:0;padding-left:1.4em}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+footer{margin-top:32px;padding:20px 0 40px;border-top:2px solid var(--line);color:var(--mute);font-size:13px}
+footer p{margin:4px 0}
+</style>
 </head>
 <body>
 
-<!-- ナビゲーション：セクションを増やしたらここにもリンクを追加 -->
-<nav aria-label="セクション">
-  <div class="wrap">
-    <a href="#about">概要</a>
-    <a href="#background">背景・課題</a>
-    <a href="#work">取り組み</a>
-    <a href="#result">結果</a>
-    <a href="#next">今後・振り返り</a>
-  </div>
-</nav>
+<!--
+  使い方メモ
+  ・リンクを増やすときは <a class="card"> ... </a> のかたまりをコピーして、
+    href（リンク先）、<strong>（サイト名）、<span>（説明）を書き換えます。
+  ・新しい目的を増やすときは <section> ... </section> をコピーして、
+    id と見出しを変え、上のメニュー（nav）にもリンクを追加します。
+-->
 
-<!-- タイトル部分 -->
 <header>
   <div class="wrap">
-    <p class="tag">PBL3 最終発表</p>
-    <h1>プロジェクトタイトル（準備中）</h1>
-    <p class="sub">このサイトは発表の補足資料です。内容は発表に向けて順次追加していきます。</p>
+    <h1>災害時リンク集</h1>
+    <p class="sub">いま何をしたいかを選んでください。公式サイトや信頼できるサービスに直接つながります。</p>
   </div>
 </header>
 
+<!-- 緊急の電話番号 -->
+<div class="sos">
+  <div class="wrap">
+    <a href="tel:119"><b>119</b>火事・救急</a>
+    <a href="tel:110"><b>110</b>事件・事故</a>
+    <a href="tel:171"><b>171</b>災害用伝言ダイヤル</a>
+  </div>
+</div>
+
+<!-- 目的別メニュー -->
+<nav aria-label="目的から選ぶ">
+  <div class="wrap">
+    <a href="#hinan">避難所を探す</a>
+    <a href="#kiken">いまの危険を知る</a>
+    <a href="#renraku">家族と連絡を取る</a>
+    <a href="#net">ネット・電気</a>
+    <a href="#news">ニュース・通知</a>
+    <a href="#junbi">ふだんの備え</a>
+  </div>
+</nav>
+
 <main class="wrap">
 
-  <section id="about">
-    <h2>概要</h2>
-    <p class="todo">準備中：プロジェクトの目的と、一言でいうと何をしたか</p>
+  <section id="hinan">
+    <h2>避難所を探す</h2>
+    <div class="cards">
+      <a class="card" href="https://vacan.com/map" target="_blank" rel="noopener">
+        <strong>VACAN Maps（バカンマップ）</strong>
+        <span>近くの避難所の場所と、いまの混み具合を地図で確認できます。</span>
+      </a>
+      <a class="card" href="https://www.bousai.metro.tokyo.lg.jp/" target="_blank" rel="noopener">
+        <strong>東京都防災ホームページ</strong>
+        <span>東京都の避難情報、避難所、被害状況などのお知らせ。</span>
+      </a>
+    </div>
   </section>
 
-  <section id="background">
-    <h2>背景・課題</h2>
-    <p class="todo">準備中：なぜこのテーマに取り組んだのか</p>
+  <section id="kiken">
+    <h2>いまの危険を知る</h2>
+    <div class="cards">
+      <a class="card" href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">
+        <strong>キキクル（気象庁）</strong>
+        <span>大雨による土砂災害・浸水・洪水の危険度を地図で表示します。</span>
+      </a>
+      <a class="card" href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">
+        <strong>警報・注意報（気象庁）</strong>
+        <span>住んでいる地域に出ている警報・注意報を確認できます。</span>
+      </a>
+      <a class="card" href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">
+        <strong>地震情報（気象庁）</strong>
+        <span>震源と各地の震度を地図で確認できます。</span>
+      </a>
+      <a class="card" href="https://www.river.go.jp/" target="_blank" rel="noopener">
+        <strong>川の防災情報（国土交通省）</strong>
+        <span>川の水位や雨の量、川のカメラ映像を見られます。</span>
+      </a>
+    </div>
   </section>
 
-  <section id="work">
-    <h2>取り組み</h2>
-    <p class="todo">準備中：実際にやったこと、進め方</p>
+  <section id="renraku">
+    <h2>家族と連絡を取る</h2>
+    <div class="cards">
+      <a class="card" href="https://www.web171.jp/" target="_blank" rel="noopener">
+        <strong>災害用伝言板（web171）</strong>
+        <span>電話番号をもとに、無事であることを文字で登録・確認できます。</span>
+      </a>
+      <a class="card" href="tel:171">
+        <strong>災害用伝言ダイヤル（171）</strong>
+        <span>171 に電話して、音声で伝言を録音・再生します。</span>
+      </a>
+    </div>
+    <!-- サイトが開けなくても使えるよう、171の使い方をここに書いておく -->
+    <div class="howto">
+      <p><b>171の使い方</b>（ネットがつながらなくても電話で使えます）</p>
+      <ol>
+        <li>録音する：171 → 1 → 自分の家などの電話番号 → 伝言を話す</li>
+        <li>聞く：171 → 2 → 相手の電話番号 → 伝言を聞く</li>
+      </ol>
+    </div>
   </section>
 
-  <section id="result">
-    <h2>結果</h2>
-    <p class="todo">準備中：わかったこと、成果物</p>
+  <section id="net">
+    <h2>ネット・電気</h2>
+    <div class="cards">
+      <a class="card" href="https://www.wlan-business.org/00000japan" target="_blank" rel="noopener">
+        <strong>無料Wi-Fi「00000JAPAN」</strong>
+        <span>大きな災害のとき、誰でも使える無料Wi-Fiが用意されます。その使い方。</span>
+      </a>
+      <a class="card" href="https://teideninfo.tepco.co.jp/" target="_blank" rel="noopener">
+        <strong>停電情報（東京電力）</strong>
+        <span>東京電力の地域の停電状況と、復旧の見通し。</span>
+      </a>
+    </div>
   </section>
 
-  <section id="next">
-    <h2>今後・振り返り</h2>
-    <p class="todo">準備中：次にやりたいこと、学んだこと</p>
+  <section id="news">
+    <h2>ニュース・通知</h2>
+    <div class="cards">
+      <a class="card" href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">
+        <strong>NHKニュース</strong>
+        <span>災害の最新ニュース。</span>
+      </a>
+      <a class="card" href="https://emg.yahoo.co.jp/" target="_blank" rel="noopener">
+        <strong>Yahoo!防災速報</strong>
+        <span>地震や大雨などの情報を、スマホに通知で受け取れるアプリ。</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="junbi">
+    <h2>ふだんの備え</h2>
+    <div class="cards">
+      <a class="card" href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">
+        <strong>ハザードマップポータルサイト（国土交通省）</strong>
+        <span>住所を入れると、洪水・土砂災害・津波などの危険がある場所がわかります。</span>
+      </a>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">東京都市大学 PBL3 ／ 最終更新 2026年12月16日</div>
+  <div class="wrap">
+    <p>リンク先は各機関・各社のサイトです。混雑で開かないときは、少し時間をおくか、同じ目的の別のリンクを試してください。</p>
+    <p>このページは一度開くと、電波が弱いときや圏外でも表示できます。</p>
+    <p>東京都市大学 PBL3 ／ 最終更新 2026年12月17日</p>
+  </div>
 </footer>
+
+<!-- 一度開いたページをスマホに保存して、圏外でも表示できるようにする（sw.js） -->
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 
 </body>
 </html>
